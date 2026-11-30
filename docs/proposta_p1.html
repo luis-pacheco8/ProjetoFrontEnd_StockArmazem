@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>P1 · Proposta de Projeto - Programação Web (Front-End)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.45;
+      font-size: 11pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+      margin-top: 1.5rem;
+    }
+
+    /* Header & Meta */
+    .header-box {
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .badge-top {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 18pt;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 10.5pt;
+      color: #64748b;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 9.5pt;
+    }
+    .meta-item strong {
+      color: #0f172a;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      color: #1e3a8a;
+      border-left: 4px solid #2563eb;
+      padding-left: 8px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    p {
+      margin-bottom: 10px;
+      font-size: 10pt;
+      color: #334155;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 9pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .badge-method {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .method-get { background: #dcfce7; color: #15803d; }
+    .method-post { background: #dbeafe; color: #1d4ed8; }
+    .badge-auth {
+      display: inline-block;
+      font-size: 7.5pt;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Wireframes Styling */
+    .wireframe-container {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .wireframe-title {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mock-window {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .mock-browser-bar {
+      background: #e2e8f0;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .circle { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+    .mock-url {
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 2px 8px;
+      font-size: 7.5pt;
+      color: #64748b;
+      flex-grow: 1;
+      margin-left: 6px;
+    }
+    .mock-body {
+      padding: 10px;
+      font-size: 8.5pt;
+    }
+
+    /* Mock Components */
+    .mock-navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .mock-nav-links {
+      display: flex;
+      gap: 12px;
+      font-size: 8pt;
+      color: #475569;
+    }
+    .mock-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      font-weight: 600;
+      text-align: center;
+    }
+    .mock-btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .mock-hero {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .mock-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mock-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 8px;
+    }
+    .mock-video-box {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 4px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 8pt;
+      margin-bottom: 8px;
+    }
+    .mock-vtt-tag {
+      background: rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 7pt;
+      margin-top: 4px;
+    }
+    .mock-form-group {
+      margin-bottom: 8px;
+    }
+    .mock-form-label {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #334155;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .mock-input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 4px 6px;
+      font-size: 8pt;
+      background: #fff;
+    }
+    .mock-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+    }
+    .mock-table th, .mock-table td {
+      border: 1px solid #e2e8f0;
+      padding: 4px 6px;
+    }
+    .mock-badge {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 7pt;
+      font-weight: 600;
+    }
+    .badge-danger { background: #fee2e2; color: #dc2626; }
+    .badge-success { background: #dcfce7; color: #16a34a; }
+
+    .git-notice {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 9.5pt;
+    }
+    .git-notice strong {
+      color: #166534;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <div class="header-box">
+    <span class="badge-top">Projeto M3 · Checkpoint P1 · Proposta</span>
+    <h1>Programação Web (Front-End) · 2026/2027</h1>
+    <div class="subtitle">Aplicação Web SPA em React e Página Institucional integradas com API Laravel</div>
+  </div>
+
+  <!-- META / DADOS DA EQUIPA -->
+  <div class="meta-grid">
+    <div class="meta-item">
+      <strong>Elemento 1:</strong> [Nome do Aluno 1] (Nº [Número])<br>
+      <strong>Elemento 2:</strong> [Nome do Aluno 2] (Nº [Número])
+    </div>
+    <div class="meta-item">
+      <strong>Tema do Projeto:</strong> Gestão de stock de armazém<br>
+      <strong>Repositório Git:</strong> <span style="font-family: monospace; color: #2563eb;">https://github.com/luis-pacheco8/Projeto-IPMaia_StockArmazem</span>
+    </div>
+  </div>
+
+  <!-- 1. API ESCOLHIDA -->
+  <h2>1. Identificação da API e Endpoints Utilizados</h2>
+  <p>
+    A aplicação consumirá a <strong>API REST de Gestão de stock de armazém</strong> (desenvolvida no semestre anterior em Programação Web Back-End), construída em <strong>Laravel 12</strong> com persistência relacional e autenticação via <strong>Laravel Sanctum</strong>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 14%;">Método</th>
+        <th style="width: 28%;">Endpoint</th>
+        <th style="width: 15%;">Autenticação</th>
+        <th>Finalidade e Encaixe no Projeto Front-End</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-method method-post">POST</span></td>
+        <td><code>/api/login</code></td>
+        <td>Público</td>
+        <td>Autenticação com email/password. Retorna o token Sanctum e o objeto do utilizador autenticado (papéis: <code>admin</code> ou <code>operator</code>).</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-post">POST</span></td>
+        <td><code>/api/logout</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td>Revogação do token ativo no servidor ao terminar a sessão.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-get">GET</span></td>
+        <td><code>/api/products</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td><strong>Listagem React:</strong> Consulta paginada do catálogo com filtro de pesquisa textual (<code>?search=</code>), stock em tempo real e indicador de stock crítico.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-get">GET</span></td>
+        <td><code>/api/alerts/low-stock</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td>Alimenta painel de alertas visuais para artigos cujo stock está abaixo do mínimo regulamentar.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-get">GET</span></td>
+        <td><code>/api/locations</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td>Obtenção de todas as localizações/zonas físicas registadas no armazém (corredores, prateleiras e cais).</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-get">GET</span></td>
+        <td><code>/api/locations/{id}/products</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td><strong>Página de Detalhe:</strong> Lista os produtos e respetivas quantidades alocados a uma localização específica.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-post">POST</span></td>
+        <td><code>/api/products</code></td>
+        <td><span class="badge-auth">Admin Token</span></td>
+        <td><strong>Operação de Escrita 1:</strong> Registo de novos artigos no catálogo (<code>name</code>, <code>sku</code> único, <code>min_stock</code>).</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-post">POST</span></td>
+        <td><code>/api/movements</code></td>
+        <td><span class="badge-auth">Sanctum Token</span></td>
+        <td><strong>Operação de Escrita 2:</strong> Registo atómico de entradas, saídas e transferências entre localizações com validação de stock não negativo.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-method method-post">POST</span></td>
+        <td><code>/api/products/{id}/adjust</code></td>
+        <td><span class="badge-auth">Admin Token</span></td>
+        <td><strong>Escrita Adicional:</strong> Ajuste manual de stock com registo obrigatório de justificação de auditoria.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 2. FUNCIONALIDADES VS REQUISITOS -->
+  <h2>2. Lista de Funcionalidades Relacionada com os Requisitos (R1 a R8)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 8%;">Req.</th>
+        <th style="width: 32%;">Requisito do Enunciado</th>
+        <th>Implementação Planeada no Projeto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>R1</strong></td>
+        <td>Página de apresentação em HTML semântico e CSS próprio (mobile-first, Flexbox e Grid) sem frameworks.</td>
+        <td>Landing page institucional de <em>Gestão de stock de armazém</em> com estrutura semântica (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>). Layout responsivo com CSS Grid para grelha de vantagens e Flexbox para navbar e cartões de métricas.</td>
+      </tr>
+      <tr>
+        <td><strong>R2</strong></td>
+        <td>Elemento de áudio ou vídeo com legendas (track WebVTT) ou transcrição.</td>
+        <td>Vídeo demonstrativo das operações logísticas de receção e expedição, acompanhado de ficheiro de legendas sincronizado <code>legendas-pt.vtt</code> e transcrição textual acessível.</td>
+      </tr>
+      <tr>
+        <td><strong>R3</strong></td>
+        <td>Funcionalidade em JavaScript sem framework (DOM e eventos).</td>
+        <td><strong>Filtro Interativo de Artigos de Demonstração:</strong> Permite ao utilizador pesquisar em tempo real por nome/SKU e filtrar por botões de categoria (Ferragens, Embalagem, Eletricidade), manipulando o DOM e eventos de input/click sem recarregar a página.</td>
+      </tr>
+      <tr>
+        <td><strong>R4</strong></td>
+        <td>Aplicação React (Vite) com $\ge 3$ componentes reutilizáveis, estado, listagem, detalhe e formulário.</td>
+        <td>SPA em React modular: componentes reutilizáveis (<code>StatusBadge</code>, <code>StatCard</code>, <code>DataTable</code>, <code>ModalDialog</code>, <code>FormInput</code>); gestão de rotas e estado centralizado; ecrã de listagem com pesquisa, ecrã de detalhe por zona e formulário com validações.</td>
+      </tr>
+      <tr>
+        <td><strong>R5</strong></td>
+        <td>Integração com a API: leitura e $\ge 2$ escritas; estados de loading, vazio e erro; autenticação por token.</td>
+        <td>Autenticação Sanctum (Bearer Token persistido); leituras assíncronas do catálogo; duas escritas (Criação de Artigo e Registo de Movimento); componentes dedicados para <em>Skeleton Loading</em>, <em>Empty States</em> e tratamento de erros com alertas acessíveis.</td>
+      </tr>
+      <tr>
+        <td><strong>R6</strong></td>
+        <td>Acessibilidade: navegação por teclado e pontuação Lighthouse $\ge 90$.</td>
+        <td>Foco visível personalizado (<code>:focus-visible</code>), suporte total de navegação por teclado (Tab, Enter, Escape em modais), conformidade de contraste WCAG AA e auditoria Lighthouse $\ge 90$.</td>
+      </tr>
+      <tr>
+        <td><strong>R7</strong></td>
+        <td>Publicação (Netlify, Vercel ou GitHub Pages) e repositório Git com histórico equilibrado.</td>
+        <td>Deploy automatizado da aplicação na Vercel/Netlify; repositório Git gerido com estratégia de branches e commits regulares e balanceados de ambos os elementos do par.</td>
+      </tr>
+      <tr>
+        <td><strong>R8</strong></td>
+        <td>README.md e REGISTO_IA.md completo.</td>
+        <td><code>README.md</code> detalhado (arquitetura, decisões e instruções de execução); <code>REGISTO_IA.md</code> rigoroso e contínuo documentando prompts, decisões, revisões manuais e reflexões críticas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- 3. WIREFRAMES -->
+  <h2>3. Wireframes das Páginas Principais</h2>
+
+  <!-- 3.1 PÁGINA APRESENTAÇÃO -->
+  <div class="wireframe-container">
+    <div class="wireframe-title">
+      <span>3.1. Página de Apresentação Institucional (HTML Semântico, CSS Próprio & JS Vanilla)</span>
+      <span style="font-size: 8pt; color: #64748b; font-weight: normal;">Requisitos R1, R2, R3</span>
+    </div>
+    <div class="mock-window">
+      <div class="mock-browser-bar">
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="mock-url">https://gestao-stock-armazem.vercel.app/apresentacao.html</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-navbar">
+          <strong>📦 Gestão de stock de armazém</strong>
+          <div class="mock-nav-links">
+            <span>Sobre</span>
+            <span>Demonstração</span>
+            <span>Simulador</span>
+            <span>Contacto</span>
+          </div>
+          <div class="mock-btn">Aceder à App &rarr;</div>
+        </div>
+
+        <div class="mock-hero">
+          <div style="font-weight: 700; font-size: 11pt; color: #0f172a; margin-bottom: 4px;">Logística Inteligente e Rastreabilidade Total de Armazém</div>
+          <div style="font-size: 8pt; color: #64748b; margin-bottom: 8px;">Controlo rigoroso de inventário, alertas em tempo real e auditoria contra stocks negativos.</div>
+          <div class="mock-btn" style="padding: 4px 10px;">Ver Vídeo Demonstrativo</div>
+        </div>
+
+        <!-- R2: MULTIMÉDIA -->
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; margin-bottom: 8px;">
+          <div class="mock-video-box">
+            <div>▶ [ Vídeo HTML5: Ciclo de Operações Logísticas ]</div>
+            <div class="mock-vtt-tag">Legendas WebVTT ativas (CC) · Transcrição disponível</div>
+          </div>
+          <div class="mock-card" style="font-size: 7.5pt; color: #475569;">
+            <strong style="color: #0f172a;">Transcrição do Tutorial:</strong>
+            <p style="margin: 2px 0;">Demonstração prática da receção de guias, alocação a prateleiras e expedição automatizada com scanner de código de barras.</p>
+          </div>
+        </div>
+
+        <!-- R1: GRID RECURSOS -->
+        <div class="mock-grid-3">
+          <div class="mock-card">
+            <strong style="font-size: 8pt;">🔍 Rastreio Físico</strong>
+            <p style="font-size: 7pt; margin: 2px 0; color: #64748b;">Mapeamento visual de cada prateleira e corredor.</p>
+          </div>
+          <div class="mock-card">
+            <strong style="font-size: 8pt;">⚠️ Alertas de Stock</strong>
+            <p style="font-size: 7pt; margin: 2px 0; color: #64748b;">Avisos automáticos quando artigos atingem valores mínimos.</p>
+          </div>
+          <div class="mock-card">
+            <strong style="font-size: 8pt;">📋 Auditoria Completa</strong>
+            <p style="font-size: 7pt; margin: 2px 0; color: #64748b;">Histórico imutável de entradas, saídas e ajustes manuais.</p>
+          </div>
+        </div>
+
+        <!-- R3: JS FILTRO DE ARTIGOS -->
+        <div class="mock-card" style="background: #f8fafc; border-left: 3px solid #2563eb;">
+          <strong style="font-size: 8pt; color: #1e3a8a;">🔍 Filtro de Artigos de Demonstração em JS Vanilla (R3):</strong>
+          <div style="display: flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 7pt;">
+            <input class="mock-input" style="width: 140px; display:inline;" placeholder="Pesquisar artigo..." value="parafuso">
+            <span class="mock-btn" style="background: #2563eb; padding: 2px 5px; font-size: 6.5pt;">Todos</span>
+            <span class="mock-btn mock-btn-secondary" style="padding: 2px 5px; font-size: 6.5pt;">🔩 Ferragens</span>
+            <span class="mock-btn mock-btn-secondary" style="padding: 2px 5px; font-size: 6.5pt;">📦 Embalagem</span>
+          </div>
+          <div style="margin-top: 4px; font-size: 7pt; color: #475569;">
+            Exibindo 2 artigos filtrados: <em>Parafuso M8 Aço Inox (SKU-001)</em>, <em>Porca Sextavada (SKU-004)</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 LISTAGEM REACT -->
+  <div class="wireframe-container">
+    <div class="wireframe-title">
+      <span>3.2. Aplicação React: Ecrã de Listagem de Produtos (SPA)</span>
+      <span style="font-size: 8pt; color: #64748b; font-weight: normal;">Requisitos R4, R5, R6</span>
+    </div>
+    <div class="mock-window">
+      <div class="mock-browser-bar">
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="mock-url">https://gestao-stock-armazem.vercel.app/app/produtos</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-navbar">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <strong>📦 Gestão de stock de armazém (SPA)</strong>
+            <span style="font-weight: 700; color: #2563eb; font-size: 8pt;">Produtos</span>
+            <span style="color: #64748b; font-size: 8pt;">Movimentos</span>
+            <span style="color: #64748b; font-size: 8pt;">Localizações</span>
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center; font-size: 7.5pt;">
+            <span>Utilizador: <strong>Admin</strong> (admin@armazem.pt)</span>
+            <div class="mock-btn mock-btn-secondary" style="padding: 2px 6px;">Terminar Sessão</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <input class="mock-input" style="width: 250px;" placeholder="🔍 Pesquisar por nome ou SKU...">
+          <div style="display: flex; gap: 6px;">
+            <select class="mock-input" style="width: 120px;"><option>Todos os Stocks</option><option>Apenas Críticos</option></select>
+            <div class="mock-btn">+ Registar Artigo</div>
+          </div>
+        </div>
+
+        <table class="mock-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Designação do Produto</th>
+              <th>Stock Atual</th>
+              <th>Stock Mínimo</th>
+              <th>Estado</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SKU-001</code></td>
+              <td>Parafuso Sextavado M8x40 Aço Inox</td>
+              <td>1.250 un.</td>
+              <td>200 un.</td>
+              <td><span class="mock-badge badge-success">Normal</span></td>
+              <td><span class="mock-btn mock-btn-secondary" style="font-size: 6.5pt;">Ver Detalhe</span></td>
+            </tr>
+            <tr style="background: #fff1f2;">
+              <td><code>SKU-004</code></td>
+              <td>Porca Autofrenante M8 Zincada</td>
+              <td>45 un.</td>
+              <td>150 un.</td>
+              <td><span class="mock-badge badge-danger">Crítico (-70%)</span></td>
+              <td><span class="mock-btn mock-btn-secondary" style="font-size: 6.5pt;">Ver Detalhe</span></td>
+            </tr>
+            <tr>
+              <td><code>SKU-012</code></td>
+              <td>Fita Isoladora Vulcanizada 25mm</td>
+              <td>320 un.</td>
+              <td>100 un.</td>
+              <td><span class="mock-badge badge-success">Normal</span></td>
+              <td><span class="mock-btn mock-btn-secondary" style="font-size: 6.5pt;">Ver Detalhe</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 7.5pt; color: #64748b;">
+          <span>A apresentar 3 de 24 produtos (paginação por cursor)</span>
+          <div>
+            <span class="mock-btn mock-btn-secondary" style="padding: 2px 6px;">&laquo; Anterior</span>
+            <span class="mock-btn mock-btn-secondary" style="padding: 2px 6px;">Próximo &raquo;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- 3.3 DETALHE REACT -->
+  <div class="wireframe-container">
+    <div class="wireframe-title">
+      <span>3.3. Aplicação React: Ecrã de Detalhe de Localização / Produto</span>
+      <span style="font-size: 8pt; color: #64748b; font-weight: normal;">Requisitos R4, R5 (GET /api/locations/{id}/products)</span>
+    </div>
+    <div class="mock-window">
+      <div class="mock-browser-bar">
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="mock-url">https://gestao-stock-armazem.vercel.app/app/localizacoes/2</div>
+      </div>
+      <div class="mock-body">
+        <div style="font-size: 7.5pt; color: #2563eb; margin-bottom: 4px;">&larr; Voltar à Listagem de Localizações</div>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <div>
+            <h3 style="font-size: 11pt; color: #0f172a; margin: 0;">Corredor B · Prateleira 03 (Zona de Picking Rápido)</h3>
+            <span style="font-size: 7.5pt; color: #64748b;">Identificador único: LOC-B03 · Tipo: Estantaria Leve</span>
+          </div>
+          <div class="mock-btn">+ Transferir Artigo para esta Zona</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+          <div class="mock-card" style="text-align: center;">
+            <span style="font-size: 7pt; color: #64748b;">Total de Unidades Guardadas</span>
+            <div style="font-size: 13pt; font-weight: 700; color: #2563eb;">2.150 un.</div>
+          </div>
+          <div class="mock-card" style="text-align: center;">
+            <span style="font-size: 7pt; color: #64748b;">Referências de Artigos Distintos</span>
+            <div style="font-size: 13pt; font-weight: 700; color: #0f172a;">2 Produtos</div>
+          </div>
+        </div>
+
+        <div style="font-weight: 700; font-size: 8.5pt; margin-bottom: 4px;">Artigos Presentes nesta Localização (GET /api/locations/{id}/products):</div>
+        <table class="mock-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Designação do Produto</th>
+              <th>Quantidade na Zona</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>SKU-001</code></td>
+              <td>Parafuso Sextavado M8x40 Aço Inox</td>
+              <td>1.250 un.</td>
+              <td><span class="mock-btn mock-btn-secondary" style="font-size: 6.5pt;">Mover</span></td>
+            </tr>
+            <tr>
+              <td><code>SKU-009</code></td>
+              <td>Abraçadeira Nylon 200mm</td>
+              <td>900 un.</td>
+              <td><span class="mock-btn mock-btn-secondary" style="font-size: 6.5pt;">Mover</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 FORMULÁRIO REACT -->
+  <div class="wireframe-container">
+    <div class="wireframe-title">
+      <span>3.4. Aplicação React: Formulário de Registo de Movimentação (Operação de Escrita)</span>
+      <span style="font-size: 8pt; color: #64748b; font-weight: normal;">Requisitos R4, R5 (POST /api/movements)</span>
+    </div>
+    <div class="mock-window">
+      <div class="mock-browser-bar">
+        <div class="circle"></div><div class="circle"></div><div class="circle"></div>
+        <div class="mock-url">https://gestao-stock-armazem.vercel.app/app/movimentos/novo</div>
+      </div>
+      <div class="mock-body" style="max-width: 480px; margin: 0 auto;">
+        <h3 style="font-size: 10.5pt; color: #0f172a; margin-bottom: 2px;">Registar Movimento de Stock</h3>
+        <p style="font-size: 7.5pt; color: #64748b; margin-bottom: 8px;">Os movimentos afetam em tempo real o inventário e ficam registados no histórico de auditoria.</p>
+
+        <div class="mock-form-group">
+          <label class="mock-form-label">Tipo de Movimentação (*)</label>
+          <div style="display: flex; gap: 12px; font-size: 7.5pt;">
+            <label><input type="radio" name="type" checked> Entrada (IN)</label>
+            <label><input type="radio" name="type"> Saída (OUT)</label>
+            <label><input type="radio" name="type"> Transferência</label>
+          </div>
+        </div>
+
+        <div class="mock-form-group">
+          <label class="mock-form-label">Artigo a Movimentar (*)</label>
+          <select class="mock-input"><option>SKU-001 · Parafuso Sextavado M8 (Stock atual: 1.250 un.)</option></select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div class="mock-form-group">
+            <label class="mock-form-label">Localização Origem</label>
+            <select class="mock-input"><option>Cais de Receção 01</option></select>
+          </div>
+          <div class="mock-form-group">
+            <label class="mock-form-label">Localização Destino (*)</label>
+            <select class="mock-input"><option>Corredor B · Prat. 03</option></select>
+          </div>
+        </div>
+
+        <div class="mock-form-group">
+          <label class="mock-form-label">Quantidade de Artigos (*)</label>
+          <input class="mock-input" type="number" value="250">
+        </div>
+
+        <div class="mock-form-group">
+          <label class="mock-form-label">Justificação / Nota de Auditoria</label>
+          <input class="mock-input" placeholder="Ex: Receção de encomenda fornecedor ref. #4092">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px;">
+          <div class="mock-btn mock-btn-secondary">Cancelar</div>
+          <div class="mock-btn">Submeter Movimento (POST)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DIVISÃO DE TRABALHO -->
+  <h2>4. Divisão Prevista do Trabalho Entre os Dois Elementos</h2>
+  <p>
+    Para garantir a preparação integral de ambos os elementos para a <strong>defesa oral individual com alteração de código ao vivo (40% da nota)</strong>, a repartição de tarefas contempla a participação de ambos em todas as frentes tecnológicas:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 40%;">Módulo e Tarefa Técnica</th>
+        <th style="width: 28%;">Elemento Responsável Principal</th>
+        <th style="width: 32%;">Co-responsável / Revisão de Código</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Setup do Projeto:</strong> Criação do repositório Git, configuração do Vite + React, estrutura de pastas e verificação de CORS no Laravel 12.</td>
+        <td><strong>Elemento 1</strong></td>
+        <td><strong>Elemento 2</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Página de Apresentação (R1):</strong> Estruturação em HTML semântico, folha de estilos CSS própria responsiva com Flexbox e Grid.</td>
+        <td><strong>Elemento 2</strong></td>
+        <td><strong>Elemento 1</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Multimédia e JS Vanilla (R2, R3):</strong> Integração do leitor de vídeo com legendas WebVTT e desenvolvimento do simulador interativo no DOM.</td>
+        <td><strong>Elemento 1</strong></td>
+        <td><strong>Elemento 2</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Autenticação e Sessão (R5):</strong> Criação do <code>AuthContext</code> em React, ecrã de Login, armazenamento e envio do Bearer Token Sanctum.</td>
+        <td><strong>Elemento 1</strong></td>
+        <td><strong>Elemento 2</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Listagem de Produtos e Pesquisa (R4, R5):</strong> Desenvolvimento da tabela interativa, filtros em tempo real e paginação por cursor.</td>
+        <td><strong>Elemento 2</strong></td>
+        <td><strong>Elemento 1</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Página de Detalhe (R4):</strong> Ecrã de detalhe de localização com agregação de produtos alocados via API.</td>
+        <td><strong>Elemento 1</strong></td>
+        <td><strong>Elemento 2</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Formulários de Escrita (R4, R5):</strong> Formulário controlado de movimentação de stock e criação de produtos com tratamento de erros 422.</td>
+        <td><strong>Elemento 2</strong></td>
+        <td><strong>Elemento 1</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Acessibilidade e Qualidade (R6):</strong> Otimização da navegação por teclado, atributos ARIA, contrastes e validação Lighthouse $\ge 90$.</td>
+        <td><strong>Elemento 1</strong></td>
+        <td><strong>Elemento 2</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Deploy e Documentação (R7, R8):</strong> Publicação contínua (Vercel/Netlify), redação do <code>README.md</code> e preenchimento reflexivo do <code>REGISTO_IA.md</code>.</td>
+        <td><strong>Elemento 2</strong></td>
+        <td><strong>Elemento 1</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- NOTA SOBRE O REPOSITÓRIO GIT -->
+  <div class="git-notice">
+    <strong>Ligação ao Repositório Git (Texto Online do Moodle):</strong><br>
+    O projeto será versionado em repositório GitHub público (ou privado com permissões concedidas à docente). Commits atómicos e distribuídos de forma equilibrada entre ambos os utilizadores documentarão o percurso de desenvolvimento desde o primeiro checkpoint.
+  </div>
+
+</body>
+</html>
