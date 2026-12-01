@@ -9,13 +9,16 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
 
   // Estado do Formulário
   const [formData, setFormData] = useState({
-    type: 'in',
+    type: initialParams.fromLocationId ? 'transfer' : 'in',
     product_id: initialParams.productId || '',
     from_location_id: initialParams.fromLocationId || '',
     to_location_id: initialParams.targetLocationId || '',
     quantity: 10,
     justification: '',
   });
+
+  const [originProducts, setOriginProducts] = useState([]);
+  const [isLoadingOriginStock, setIsLoadingOriginStock] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
@@ -39,12 +42,18 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
         setLocations(locs);
 
         // Preenche com o primeiro se não veio nenhum selecionado
-        setFormData((prev) => ({
-          ...prev,
-          product_id: prev.product_id || (prods.length > 0 ? prods[0].id : ''),
-          to_location_id: prev.to_location_id || (locs.length > 0 ? locs[0].id : ''),
-          from_location_id: prev.from_location_id || (locs.length > 0 ? locs[0].id : ''),
-        }));
+        setFormData((prev) => {
+          const fromId = prev.from_location_id || (locs.length > 0 ? locs[0].id : '');
+          const differentLoc = locs.find((l) => Number(l.id) !== Number(fromId));
+          const defaultToId = prev.to_location_id || (differentLoc ? differentLoc.id : (locs.length > 0 ? locs[0].id : ''));
+
+          return {
+            ...prev,
+            product_id: prev.product_id || (prods.length > 0 ? prods[0].id : ''),
+            from_location_id: fromId,
+            to_location_id: defaultToId,
+          };
+        });
       } catch (err) {
         setErrorMessage(err.message || 'Falha ao carregar opções da API.');
       } finally {
@@ -55,8 +64,48 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
     loadFormMetadata();
   }, []);
 
+  // Carregar stock real da localização de origem sempre que for Saída ou Transferência
+  useEffect(() => {
+    if ((formData.type !== 'out' && formData.type !== 'transfer') || !formData.from_location_id) {
+      setOriginProducts([]);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadOriginStock() {
+      setIsLoadingOriginStock(true);
+      try {
+        const res = await api.getLocationProducts(formData.from_location_id);
+        if (!cancelled) {
+          setOriginProducts(res.data || []);
+        }
+      } catch {
+        if (!cancelled) {
+          setOriginProducts([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingOriginStock(false);
+        }
+      }
+    }
+
+    loadOriginStock();
+    return () => {
+      cancelled = true;
+    };
+  }, [formData.type, formData.from_location_id]);
+
+  // Stock disponível do artigo selecionado na localização de origem
+  const selectedOriginProduct = originProducts.find(
+    (item) => Number(item.id) === Number(formData.product_id)
+  );
+  const availableInOrigin = selectedOriginProduct ? Number(selectedOriginProduct.stock_in_location) : 0;
+
   const handleChange = (e) => {
     const { name, value } = e.target;
+    setErrorMessage(null);
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -65,16 +114,45 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setErrorMessage(null);
     setSuccessMessage(null);
     setApiAlert(null);
+
+    const qty = parseInt(formData.quantity, 10);
+
+    if (!qty || qty < 1) {
+      setErrorMessage('A quantidade deve ser pelo menos 1 unidade.');
+      return;
+    }
+
+    if (formData.type === 'transfer' && Number(formData.from_location_id) === Number(formData.to_location_id)) {
+      setErrorMessage('A localização de origem e a localização de destino não podem ser iguais.');
+      return;
+    }
+
+    if (formData.type === 'out' || formData.type === 'transfer') {
+      if (isLoadingOriginStock) {
+        setErrorMessage('Aguarde um momento enquanto verificamos o stock disponível na localização de origem.');
+        return;
+      }
+
+      if (qty > availableInOrigin) {
+        setErrorMessage(
+          availableInOrigin === 0
+            ? 'Operação bloqueada: este artigo não tem stock disponível na localização de origem selecionada.'
+            : `Operação bloqueada: a localização de origem só tem ${availableInOrigin} un. disponíveis deste artigo (tentou movimentar ${qty} un.).`
+        );
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
 
     // Preparar payload conforme regras do StoreMovementRequest do Laravel
     const payload = {
       product_id: parseInt(formData.product_id, 10),
       type: formData.type,
-      quantity: parseInt(formData.quantity, 10),
+      quantity: qty,
     };
 
     if (formData.type === 'out' || formData.type === 'transfer') {
@@ -266,6 +344,27 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
               required
               style={{ width: '100%', padding: '0.65rem 0.85rem', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.95rem' }}
             />
+            {(formData.type === 'out' || formData.type === 'transfer') && (
+              <span
+                style={{
+                  display: 'block',
+                  marginTop: '0.35rem',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  color: isLoadingOriginStock
+                    ? '#64748b'
+                    : availableInOrigin === 0 || Number(formData.quantity) > availableInOrigin
+                    ? '#b91c1c'
+                    : '#15803d',
+                }}
+              >
+                {isLoadingOriginStock
+                  ? '⏳ A verificar stock disponível nesta localização...'
+                  : availableInOrigin === 0
+                  ? '⚠️ Este artigo não tem stock disponível na localização de origem selecionada (0 un.).'
+                  : `Stock disponível na localização de origem: ${availableInOrigin} un.`}
+              </span>
+            )}
           </div>
 
           {/* 5. JUSTIFICAÇÃO DE AUDITORIA */}
