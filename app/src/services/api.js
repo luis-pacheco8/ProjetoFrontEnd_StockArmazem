@@ -3,7 +3,7 @@
  * Requisito R5: Integração com a API (Leitura, Escritas e Autenticação por Token)
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
 
 /**
  * Função utilitária para obter os cabeçalhos padrão incluindo o Bearer Token
@@ -23,7 +23,7 @@ function getHeaders() {
 }
 
 /**
- * Wrapper genérico para tratamento centralizado de respostas e erros da API
+ * Tratamento centralizado de respostas e erros da API
  */
 async function request(endpoint, options = {}) {
   const url = `${API_BASE_URL}${endpoint}`;
@@ -61,7 +61,7 @@ async function request(endpoint, options = {}) {
   } catch (err) {
     // Erros de rede ou conexão recusada (ex: servidor Laravel desligado)
     if (err.name === 'TypeError' && err.message.includes('fetch')) {
-      const connError = new Error('Não foi possível ligar à API Laravel. Certifique-se de que o servidor está a correr em http://127.0.0.1:8000');
+      const connError = new Error(`Não foi possível ligar à API Laravel (${API_BASE_URL}). Certifique-se de que o servidor está ativo.`);
       connError.status = 0;
       throw connError;
     }

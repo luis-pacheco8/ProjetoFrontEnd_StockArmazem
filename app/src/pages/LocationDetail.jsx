@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { StatCard } from '../components/StatCard';
 import { AlertBanner } from '../components/AlertBanner';
+import { usePageFocus } from '../hooks/usePageFocus';
 
 export function LocationDetail({ initialLocationId = 1, onBackToList, onNavigateToMovements }) {
+  const headingRef = usePageFocus('Detalhes da Zona');
   const [locations, setLocations] = useState([]);
   const [selectedLocationId, setSelectedLocationId] = useState(initialLocationId);
   const [locationProducts, setLocationProducts] = useState([]);
@@ -116,7 +118,7 @@ export function LocationDetail({ initialLocationId = 1, onBackToList, onNavigate
         }}
       >
         <div>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
+          <h1 ref={headingRef} tabIndex={-1} style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
             {currentLocation.name}
           </h1>
           <p style={{ fontSize: '0.85rem', color: '#64748b', margin: 0 }}>

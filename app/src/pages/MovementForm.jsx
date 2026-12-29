@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { AlertBanner } from '../components/AlertBanner';
+import { usePageFocus } from '../hooks/usePageFocus';
 
 export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }) {
+  const headingRef = usePageFocus('Registar Movimento');
   const [products, setProducts] = useState([]);
   const [locations, setLocations] = useState([]);
   const [isLoadingData, setIsLoadingData] = useState(true);
@@ -206,7 +208,7 @@ export function MovementForm({ initialParams = {}, onMovementSuccess, onCancel }
         }}
       >
         <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '1rem' }}>
-          <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
+          <h1 ref={headingRef} tabIndex={-1} style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.25rem 0' }}>
             Registar Movimento de Stock
           </h1>
           <p style={{ fontSize: '0.875rem', color: '#64748b', margin: 0 }}>

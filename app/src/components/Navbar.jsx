@@ -38,6 +38,7 @@ export function Navbar({ activeTab, onSelectTab }) {
                 <button
                   type="button"
                   onClick={() => onSelectTab('produtos')}
+                  aria-current={activeTab === 'produtos' ? 'page' : undefined}
                   style={{
                     background: activeTab === 'produtos' ? '#eff6ff' : 'transparent',
                     color: activeTab === 'produtos' ? '#1d4ed8' : '#475569',
@@ -57,6 +58,7 @@ export function Navbar({ activeTab, onSelectTab }) {
                 <button
                   type="button"
                   onClick={() => onSelectTab('detalhe')}
+                  aria-current={activeTab === 'detalhe' ? 'page' : undefined}
                   style={{
                     background: activeTab === 'detalhe' ? '#eff6ff' : 'transparent',
                     color: activeTab === 'detalhe' ? '#1d4ed8' : '#475569',
@@ -75,7 +77,28 @@ export function Navbar({ activeTab, onSelectTab }) {
               <li>
                 <button
                   type="button"
+                  onClick={() => onSelectTab('historico')}
+                  aria-current={activeTab === 'historico' ? 'page' : undefined}
+                  style={{
+                    background: activeTab === 'historico' ? '#eff6ff' : 'transparent',
+                    color: activeTab === 'historico' ? '#1d4ed8' : '#475569',
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '0.5rem 0.85rem',
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Histórico
+                </button>
+              </li>
+
+              <li>
+                <button
+                  type="button"
                   onClick={() => onSelectTab('movimentos')}
+                  aria-current={activeTab === 'movimentos' ? 'page' : undefined}
                   style={{
                     background: activeTab === 'movimentos' ? '#eff6ff' : 'transparent',
                     color: activeTab === 'movimentos' ? '#1d4ed8' : '#475569',
@@ -96,24 +119,24 @@ export function Navbar({ activeTab, onSelectTab }) {
 
         {/* UTILIZADOR E SESSÃO */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ textAlign: 'right', display: 'none', sm: 'block' }}>
+          <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a' }}>
               {user?.name || 'Utilizador'}
             </div>
-            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>
+            <div style={{ fontSize: '0.75rem', color: '#475569' }}>
               {isAdmin ? '🛡️ Administrador' : '👷 Operador'}
             </div>
           </div>
 
           <a
-            href="../../landing-page/index.html"
+            href="/"
             style={{
               fontSize: '0.8rem',
-              color: '#64748b',
+              color: '#334155',
               textDecoration: 'none',
               padding: '0.4rem 0.6rem',
               borderRadius: '4px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #cbd5e1',
             }}
             title="Voltar à Página Inicial"
           >

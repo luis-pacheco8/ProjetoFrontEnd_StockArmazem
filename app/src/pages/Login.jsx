@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { AlertBanner } from '../components/AlertBanner';
+import { usePageFocus } from '../hooks/usePageFocus';
 
 export function Login() {
+  const headingRef = usePageFocus('Iniciar Sessão');
   const { login } = useAuth();
   const [email, setEmail] = useState('admin@armazem.pt');
   const [password, setPassword] = useState('password123');
@@ -52,7 +54,7 @@ export function Login() {
       >
         <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
           <span style={{ fontSize: '2.5rem' }}>📦</span>
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '0.5rem 0 0.25rem 0' }}>
+          <h1 ref={headingRef} tabIndex={-1} style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', margin: '0.5rem 0 0.25rem 0' }}>
             Gestão de stock de armazém
           </h1>
           <p style={{ fontSize: '0.875rem', color: '#64748b' }}>
