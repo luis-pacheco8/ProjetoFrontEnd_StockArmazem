@@ -19,14 +19,14 @@ O projeto é composto por duas vertentes principais:
 
 | Requisito | Descrição | Estado |
 | :--- | :--- | :---: |
-| **R1** | Página de apresentação em HTML semântico e CSS próprio (mobile-first, Flexbox e Grid) sem frameworks | ✅ Implementado |
-| **R2** | Elemento multimédia (áudio/vídeo) com legendas WebVTT (`.vtt`) ou transcrição textual | ✅ Implementado |
-| **R3** | Funcionalidade interativa em JavaScript sem framework (DOM e eventos) | ✅ Implementado |
-| **R4** | SPA em React (Vite) com ≥ 3 componentes reutilizáveis, estado, listagem, detalhe e formulário | ✅ Implementado |
-| **R5** | Integração com a API Laravel (leitura, ≥ 2 escritas, loading, vazio, erro e autenticação por token) | ✅ Implementado |
-| **R6** | Acessibilidade: navegação completa por teclado e pontuação Lighthouse ≥ 90 | ✅ Validado (Lighthouse 100/100) |
-| **R7** | Publicação online (Vercel) e repositório Git com commits regulares dos dois elementos | ✅ Configurado (P3) |
-| **R8** | Documentação técnica (`README.md`) e diário reflexivo de utilização de IA (`REGISTO_IA.md`) | ✅ Atualizado |
+| **R1** | Página de apresentação em HTML semântico e CSS próprio (mobile-first, Flexbox e Grid) sem frameworks | ✅ |
+| **R2** | Elemento multimédia (áudio/vídeo) com legendas WebVTT (`.vtt`) ou transcrição textual | ✅  |
+| **R3** | Funcionalidade interativa em JavaScript sem framework (DOM e eventos) | ✅ |
+| **R4** | SPA em React (Vite) com ≥ 3 componentes reutilizáveis, estado, listagem, detalhe e formulário | ✅ |
+| **R5** | Integração com a API Laravel (leitura, ≥ 2 escritas, loading, vazio, erro e autenticação por token) | ✅ |
+| **R6** | Acessibilidade: navegação completa por teclado e pontuação Lighthouse ≥ 90 | ✅ |
+| **R7** | Publicação online (Vercel) e repositório Git com commits regulares dos dois elementos | ✅ |
+| **R8** | Documentação técnica (`README.md`) e diário reflexivo de utilização de IA (`REGISTO_IA.md`) | ✅ |
 
 ---
 
@@ -77,7 +77,7 @@ A aplicação consome a API desenvolvida na UC de Programação Web (Back-End):
 
 ---
 
-## 🌐 Publicação Online (Checkpoint P3)
+## 🌐 Publicação Online
 
 O projeto utiliza um build unificado (`npm run build` na raiz) publicado na **Vercel**, servindo ambas as vertentes no mesmo domínio:
 - **Página de Apresentação (HTML/CSS/JS/Vídeo):** [https://gestao-stock-armazem.vercel.app/](https://gestao-stock-armazem.vercel.app/)
@@ -89,7 +89,7 @@ O projeto utiliza um build unificado (`npm run build` na raiz) publicado na **Ve
 ## 🚀 Como Executar Localmente
 
 ### 1. Iniciar a API Back-End (Laravel 12)
-No terminal, na pasta do projeto da API Laravel (`api-GestaoStockArmazem`):
+No terminal, na pasta do projeto da API Laravel (`laravel-warehouse-stock-api`):
 ```bash
 php artisan serve
 ```
