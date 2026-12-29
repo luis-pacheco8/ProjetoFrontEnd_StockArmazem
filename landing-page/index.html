@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestão de stock de armazém - Controlo de inventário, localizações físicas, alertas de stock crítico e registo de movimentos.">
+  <title>Gestão de stock de armazém</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Atalho de acessibilidade para navegação por teclado (R6) -->
+  <a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
+
+  <!-- ==================== CABEÇALHO / NAVBAR (FLEXBOX) ==================== -->
+  <header class="site-header" role="banner">
+    <div class="container navbar">
+      <a href="index.html" class="brand-link" aria-label="Gestão de stock de armazém - Página Inicial">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+          <path d="m3.3 7 8.7 5 8.7-5"></path>
+          <path d="M12 22V12"></path>
+        </svg>
+        <span>Gestão de stock de armazém</span>
+      </a>
+
+      <nav aria-label="Navegação Principal">
+        <ul class="nav-menu">
+          <li><a href="#sobre" class="nav-link">Sobre</a></li>
+          <li><a href="#apresentacao" class="nav-link">Apresentação</a></li>
+          <li><a href="#recursos" class="nav-link">Funcionalidades</a></li>
+          <li><a href="#artigos-demo" class="nav-link">Catálogo</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/app/" class="btn btn-primary" title="Aceder à Aplicação Web">
+          Aceder à Aplicação &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main id="conteudo-principal" role="main">
+
+    <!-- 1. HERO SECTION -->
+    <section id="sobre" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-content">
+        <h1 id="hero-heading" class="hero-title">
+          Gestão de Stock e Localizações de Armazém
+        </h1>
+        <p class="hero-description">
+          Controle entradas, saídas e transferências entre zonas físicas, com alertas de stock mínimo e consulta de inventário em tempo real.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. APRESENTAÇÃO EM VÍDEO COM LEGENDAS -->
+    <section id="apresentacao" class="section section-alt" aria-labelledby="video-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="video-heading" class="section-title">Apresentação em Vídeo</h2>
+          <p class="section-subtitle">
+            Vídeo de apresentação e boas-vindas ao sistema de gestão de stock de armazém.
+          </p>
+        </header>
+
+        <div class="media-wrapper">
+          <figure class="media-video-container">
+            <video id="video-player" controls preload="metadata" aria-label="Vídeo de apresentação do sistema de Gestão de stock de armazém">
+              <source src="video/armazem.mp4" type="video/mp4">
+              <!-- Track oficial com legendas WebVTT -->
+              <track kind="subtitles" label="Português" srclang="pt" src="captions/legendas.vtt" default>
+              O seu navegador não suporta a reprodução deste elemento de vídeo.
+            </video>
+          </figure>
+        </div>
+
+        <!-- Transcrição Textual Acessível -->
+        <article class="transcript-card">
+          <details class="transcript-details">
+            <summary>Consultar transcrição textual do vídeo</summary>
+            <div class="transcript-content" role="region" aria-label="Transcrição">
+              <p class="transcript-line"><span class="transcript-time">[00:00]</span> Bem-vindo ao sistema de Gestão de stock de armazém.</p>
+              <p class="transcript-line"><span class="transcript-time">[00:04]</span> Uma solução simples e eficaz para controlo e monitorização de inventário em tempo real.</p>
+              <p class="transcript-line"><span class="transcript-time">[00:09]</span> Projeto prático desenvolvido na unidade curricular de Programação Web (Front-End).</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. FUNCIONALIDADES (CSS GRID - R1) -->
+    <section id="recursos" class="section" aria-labelledby="recursos-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="recursos-heading" class="section-title">Funcionalidades do Sistema</h2>
+          <p class="section-subtitle">
+            Ferramentas diretas para organizar artigos por localização, evitar ruturas de stock e registar cada movimento.
+          </p>
+        </header>
+
+        <div class="features-grid">
+          <!-- Card 1 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-title">Localizações Físicas</h3>
+            <p class="feature-text">
+              Associação de cada artigo a corredores, prateleiras e zonas específicas, com consulta imediata das quantidades armazenadas.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Alertas de Stock Crítico</h3>
+            <p class="feature-text">
+              Identificação automática de artigos cujo stock atual fica abaixo do limiar mínimo definido.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Prevenção de Stock Negativo</h3>
+            <p class="feature-text">
+              Validação de saídas e transferências para impedir movimentações superiores à quantidade disponível na origem.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Registo e Auditoria</h3>
+            <p class="feature-text">
+              Histórico de movimentos associado ao utilizador autenticado, data da operação e respetiva justificação.
+            </p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 3 4 7l4 4"></path>
+                <path d="M4 7h16"></path>
+                <path d="m16 21 4-4-4-4"></path>
+                <path d="M20 17H4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Transferências entre Zonas</h3>
+            <p class="feature-text">
+              Movimentação rápida de mercadorias entre áreas do armazém com atualização imediata de saldos por localização.
+            </p>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="feature-card">
+            <div class="feature-icon-wrapper" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Controlo de Acessos</h3>
+            <p class="feature-text">
+              Comunicação autenticada com a API Laravel através de token Sanctum e permissões diferenciadas para Administrador e Operador.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE DEMONSTRAÇÃO COM FILTRO JS VANILLA (R3) -->
+    <section id="artigos-demo" class="section section-alt" aria-labelledby="artigos-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="artigos-heading" class="section-title">Catálogo de Demonstração</h2>
+          <p class="section-subtitle">
+            Pesquise por designação ou código SKU e filtre os artigos por categoria em tempo real.
+          </p>
+        </header>
+
+        <!-- Controlos do Filtro: Caixa de Pesquisa e Botões de Categoria -->
+        <div class="filter-controls-card">
+          <div class="filter-search-box">
+            <label for="filtro-pesquisa" class="sr-only">Pesquisar artigos por designação ou SKU</label>
+            <input
+              type="search"
+              id="filtro-pesquisa"
+              class="form-control"
+              placeholder="Pesquisar por designação ou SKU..."
+              aria-label="Pesquisar artigos por designação ou SKU"
+            >
+          </div>
+
+          <div class="filter-buttons" role="group" aria-label="Filtrar por Categoria">
+            <button type="button" class="btn-filter active" data-category="all">Todos</button>
+            <button type="button" class="btn-filter" data-category="ferragens">Ferragens</button>
+            <button type="button" class="btn-filter" data-category="embalagem">Embalagem</button>
+            <button type="button" class="btn-filter" data-category="eletrico">Eletricidade</button>
+          </div>
+        </div>
+
+        <!-- Grelha de Cartões Filtráveis em CSS Grid (R1 & R3) -->
+        <div class="demo-products-grid" id="demo-grid">
+          <!-- Artigo 1 -->
+          <article class="artigo-card" data-category="ferragens">
+            <span class="artigo-badge badge-ferragens">Ferragens</span>
+            <h3 class="artigo-name">Parafuso Sextavado M8x40 Aço Inox</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-001</strong></span>
+              <span>Stock: <strong>1.250 un.</strong></span>
+            </div>
+            <p class="artigo-loc">Corredor A · Prateleira 02</p>
+          </article>
+
+          <!-- Artigo 2 -->
+          <article class="artigo-card" data-category="ferragens">
+            <span class="artigo-badge badge-ferragens">Ferragens</span>
+            <h3 class="artigo-name">Porca Autofrenante M8 Zincada</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-004</strong></span>
+              <span class="stock-critical">Stock: <strong>45 un. (Crítico)</strong></span>
+            </div>
+            <p class="artigo-loc">Corredor A · Prateleira 03</p>
+          </article>
+
+          <!-- Artigo 3 -->
+          <article class="artigo-card" data-category="embalagem">
+            <span class="artigo-badge badge-embalagem">Embalagem</span>
+            <h3 class="artigo-name">Caixa de Cartão Canelado Duplo</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-021</strong></span>
+              <span>Stock: <strong>800 un.</strong></span>
+            </div>
+            <p class="artigo-loc">Cais de Expedição 01</p>
+          </article>
+
+          <!-- Artigo 4 -->
+          <article class="artigo-card" data-category="embalagem">
+            <span class="artigo-badge badge-embalagem">Embalagem</span>
+            <h3 class="artigo-name">Película Aderente Estirável Palete</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-025</strong></span>
+              <span>Stock: <strong>120 rolos</strong></span>
+            </div>
+            <p class="artigo-loc">Zona de Cargas C-02</p>
+          </article>
+
+          <!-- Artigo 5 -->
+          <article class="artigo-card" data-category="eletrico">
+            <span class="artigo-badge badge-eletrico">Eletricidade</span>
+            <h3 class="artigo-name">Fita Isoladora Vulcanizada 25mm</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-012</strong></span>
+              <span>Stock: <strong>320 un.</strong></span>
+            </div>
+            <p class="artigo-loc">Corredor B · Prateleira 01</p>
+          </article>
+
+          <!-- Artigo 6 -->
+          <article class="artigo-card" data-category="eletrico">
+            <span class="artigo-badge badge-eletrico">Eletricidade</span>
+            <h3 class="artigo-name">Abraçadeira Nylon Preta 200mm</h3>
+            <div class="artigo-meta">
+              <span>SKU: <strong>SKU-009</strong></span>
+              <span>Stock: <strong>900 un.</strong></span>
+            </div>
+            <p class="artigo-loc">Corredor B · Prateleira 03</p>
+          </article>
+
+          <!-- Mensagem para Lista Vazia -->
+          <p id="filtro-vazio" class="filtro-vazio" role="status">
+            Nenhum artigo encontrado para o filtro selecionado. Tente pesquisar outro termo ou selecione "Todos".
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RODAPÉ SEMÂNTICO ==================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>Gestão de stock de armazém</h3>
+          <p>
+            Plataforma web para controlo de inventário, consulta de localizações físicas e registo de movimentações.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul class="footer-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#apresentacao">Apresentação</a></li>
+            <li><a href="#recursos">Funcionalidades</a></li>
+            <li><a href="#artigos-demo">Catálogo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Projeto</h3>
+          <ul class="footer-links">
+            <li><a href="/app/">Aceder à Aplicação</a></li>
+            <li><a href="https://github.com/luis-pacheco8/ProjetoFrontEnd_StockArmazem" target="_blank" rel="noopener noreferrer">Repositório GitHub</a></li>
+            <li><span>Programação Web (Front-End) · 2026/2027</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Gestão de stock de armazém</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script sem framework para o Filtro de Artigos (R3) -->
+  <script src="js/filter.js"></script>
+</body>
+</html>
