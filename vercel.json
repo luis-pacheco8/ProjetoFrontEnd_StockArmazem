@@ -1,0 +1,11 @@
+{
+  "installCommand": "npm --prefix app ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/app/(.*)",
+      "destination": "/app/index.html"
+    }
+  ]
+}
