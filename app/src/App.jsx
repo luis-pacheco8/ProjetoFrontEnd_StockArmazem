@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Login } from './pages/Login';
 import { ProductsList } from './pages/ProductsList';
 import { LocationDetail } from './pages/LocationDetail';
+import { MovementsHistory } from './pages/MovementsHistory';
 import { MovementForm } from './pages/MovementForm';
 
 export function App() {
@@ -48,9 +49,17 @@ export function App() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
+      <a href="#conteudo-principal" className="skip-link">
+        Saltar para o conteúdo principal
+      </a>
+
       <Navbar activeTab={activeTab} onSelectTab={setActiveTab} />
 
-      <main style={{ flexGrow: 1, padding: '2rem 1.25rem', maxWidth: '1140px', width: '100%', margin: '0 auto' }}>
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        style={{ flexGrow: 1, padding: '2rem 1.25rem', maxWidth: '1140px', width: '100%', margin: '0 auto' }}
+      >
         {activeTab === 'produtos' && (
           <ProductsList
             onSelectProduct={handleSelectProduct}
@@ -63,6 +72,12 @@ export function App() {
             initialLocationId={selectedLocationId}
             onBackToList={() => setActiveTab('produtos')}
             onNavigateToMovements={handleNavigateToMovements}
+          />
+        )}
+
+        {activeTab === 'historico' && (
+          <MovementsHistory
+            onNavigateToMovements={() => handleNavigateToMovements()}
           />
         )}
 
